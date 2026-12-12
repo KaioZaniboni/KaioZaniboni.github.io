@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gotim — Lembrete de Água</title>
+<meta name="description" content="Lembrete de beber água com o Blup: registre em um toque e bata sua meta.">
+<link rel="canonical" href="https://kaiozaniboni.github.io/gotim/">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta name="theme-color" content="#1275B3">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="SouzaDBS">
+<meta property="og:title" content="Gotim — Lembrete de Água">
+<meta property="og:description" content="Lembrete de beber água com o Blup: registre em um toque e bata sua meta.">
+<meta property="og:url" content="https://kaiozaniboni.github.io/gotim/">
+<meta property="og:image" content="https://kaiozaniboni.github.io/gotim/img/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O Blup e as gotinhas do Gotim, com a frase: cada copo deixa o Blup mais forte">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  :root {
+    --azul: #1275B3;
+    --marca: #1CB0F6;
+    --texto: #4B4B4B;
+    --apoio: #757575;
+    --borda: #E5E5E5;
+    --fundo: #FFFFFF;
+    --cartao: #F5FAFE;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --azul: #1CB0F6;
+      --texto: #F1F1F1;
+      --apoio: #B4B4B4;
+      --borda: #2A3A47;
+      --fundo: #12222E;
+      --cartao: #18303F;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    max-width: 52rem;
+    background: var(--fundo);
+    color: var(--texto);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  a { color: var(--azul); }
+  header { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+  header img.icone { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; }
+  .resumo { margin: .35rem 0 0; font-size: 1.1rem; }
+  .selo { display: inline-block; margin: 1.5rem 0 .5rem; }
+  .selo img { height: 64px; width: auto; display: block; }
+  .video {
+    position: relative; display: block; width: 100%; margin: 1.5rem 0 0;
+    aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 16px;
+    overflow: hidden; cursor: pointer; background: #0F6FAE;
+  }
+  .video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video .play {
+    position: absolute; inset: 0; margin: auto; width: 76px; height: 76px;
+    border-radius: 50%; background: rgba(18, 117, 179, .92);
+    box-shadow: 0 4px 0 rgba(0, 0, 0, .25);
+  }
+  .video .play::after {
+    content: ""; position: absolute; left: 30px; top: 22px;
+    border-style: solid; border-width: 16px 0 16px 26px;
+    border-color: transparent transparent transparent #FFFFFF;
+  }
+  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .legenda { color: var(--apoio); font-size: .9rem; margin: .5rem 0 0; }
+  h2 { font-size: 1.3rem; margin: 2.5rem 0 .75rem; }
+  .capturas {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem;
+    margin: 0; padding: 0; list-style: none;
+  }
+  .capturas img { width: 100%; height: auto; border-radius: 12px; display: block; }
+  @media (max-width: 640px) {
+    .capturas { grid-template-columns: repeat(2, 1fr); }
+  }
+  .recursos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  @media (max-width: 640px) { .recursos { grid-template-columns: 1fr; } }
+  .recurso {
+    background: var(--cartao); border: 1px solid var(--borda);
+    border-radius: 16px; padding: 1rem 1.15rem;
+  }
+  .recurso h3 { font-size: 1.05rem; margin: 0 0 .25rem; }
+  .recurso p { margin: 0; }
+  footer {
+    margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--borda);
+    color: var(--apoio); font-size: .9rem;
+  }
+  footer nav a { margin-right: 1rem; white-space: nowrap; }
+  footer p { margin: .5rem 0; }
+</style>
+</head>
+<body>
+
+<!--
+  Os fatos desta página vêm de store/play/FICHA.md, no repositório do app.
+  Sem promessa de saúde, sem "melhor", "grátis", preço ou selo, e sem dizer que
+  o lembrete toca no modo silencioso: ele toca até no vibrar, não no silencioso.
+  O link da Play leva utm_source=site e utm_campaign=pagina_gotim, que o
+  Play Console lê em Estatísticas.
+-->
+
+<header>
+  <img class="icone" src="img/icone-192.png" width="96" height="96" alt="Ícone do Gotim: o Blup, uma gotinha sorrindo">
+  <div>
+    <h1>Gotim — Lembrete de Água</h1>
+    <p class="resumo">Lembrete de beber água com o Blup: registre em um toque e bata sua meta.</p>
+  </div>
+</header>
+
+<a class="selo" href="https://play.google.com/store/apps/details?id=com.zaniboni.gotim&amp;utm_source=site&amp;utm_campaign=pagina_gotim">
+  <img src="img/selo-google-play.png" alt="Disponível no Google Play" width="165" height="64">
+</a>
+
+<button class="video" type="button" id="video" aria-label="Assistir ao vídeo do Gotim, de 30 segundos">
+  <img src="img/video-capa.webp" width="1280" height="720" alt="" loading="lazy">
+  <span class="play" aria-hidden="true"></span>
+</button>
+<p class="legenda">O Gotim em 30 segundos. O vídeo abre do YouTube quando você toca nele.
+  <noscript><a href="https://www.youtube.com/watch?v=Fuj6gNOZebk">Assistir no YouTube</a>.</noscript></p>
+
+<h2>Como ele é</h2>
+<ul class="capturas">
+  <li><img src="img/captura-1-lembrete-de-beber-agua.webp" width="540" height="960" loading="lazy" alt="Tela Hoje do Gotim com a meta do dia e o Blup"></li>
+  <li><img src="img/captura-2-lembrete-que-voce-escuta.webp" width="540" height="960" loading="lazy" alt="Lembrete do Gotim com o som de alarme"></li>
+  <li><img src="img/captura-3-o-blup-evolui.webp" width="540" height="960" loading="lazy" alt="Os formatos do Blup que evoluem com os dias na meta"></li>
+  <li><img src="img/captura-5-cafe-e-chimarrao.webp" width="540" height="960" loading="lazy" alt="Registro de café, chá e chimarrão"></li>
+</ul>
+
+<h2>O que ele faz</h2>
+<div class="recursos">
+  <div class="recurso">
+    <h3>Lembra na hora certa</h3>
+    <p>Escolha os horários e os dias, ou deixe o modo inteligente espaçar os avisos. Bateu a meta, ele para de avisar.</p>
+  </div>
+  <div class="recurso">
+    <h3>Um toque e pronto</h3>
+    <p>Toque no copo, ou no botão do próprio lembrete, e o registro está feito.</p>
+  </div>
+  <div class="recurso">
+    <h3>O Blup evolui com você</h3>
+    <p>Cada copo sobe o Blup de nível, e dias seguidos na meta liberam formatos novos.</p>
+  </div>
+  <div class="recurso">
+    <h3>Café e chimarrão também contam</h3>
+    <p>Água, café, chá, chimarrão, leite e suco, cada um contando do jeito certo para a sua meta.</p>
+  </div>
+  <div class="recurso">
+    <h3>Um som que você escuta</h3>
+    <p>Ligue o som de alarme e o lembrete toca mesmo com o celular no vibrar. À noite, o modo silencioso deixa os lembretes sem som.</p>
+  </div>
+  <div class="recurso">
+    <h3>Sem conta, sem cadastro</h3>
+    <p>Seus registros ficam no seu celular, e o registro e os lembretes funcionam sem internet.</p>
+  </div>
+</div>
+
+<footer>
+  <nav>
+    <a href="../privacidade.html">Política de privacidade</a>
+    <a href="../exclusao-de-dados.html">Exclusão de dados</a>
+    <a href="../">Outros apps da SouzaDBS</a>
+  </nav>
+  <p>© 2026 SouzaDBS</p>
+  <p>Google Play e o logotipo do Google Play são marcas da Google LLC.</p>
+</footer>
+
+<script>
+  // O player do YouTube só entra depois do toque: até lá, nada de fora é carregado.
+  document.getElementById('video').addEventListener('click', function () {
+    var quadro = document.createElement('iframe');
+    quadro.src = 'https://www.youtube-nocookie.com/embed/Fuj6gNOZebk?autoplay=1&rel=0';
+    quadro.title = 'Vídeo do Gotim';
+    quadro.allow = 'autoplay; encrypted-media; picture-in-picture';
+    quadro.allowFullscreen = true;
+    this.replaceWith(quadro);
+    quadro.style.aspectRatio = '16 / 9';
+    quadro.style.width = '100%';
+    quadro.style.marginTop = '1.5rem';
+    quadro.style.borderRadius = '16px';
+  });
+</script>
+
+</body>
+</html>
